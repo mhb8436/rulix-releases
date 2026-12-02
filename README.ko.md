@@ -4,7 +4,7 @@
      링크가 docs/ 로 시작하는 것은 배포 repo 루트 기준이기 때문이다. -->
 # RULIX — 데스크톱 앱과 CLI, 같은 엔진
 
-> Java, JavaScript, Python, HTML, CSS, SQL, XML을 **632개 규칙**으로 점검합니다.
+> Java, JavaScript, Python, HTML, CSS, SQL, XML을 **635개 규칙**으로 점검합니다.
 > 한 번 내려받으면 데스크톱 앱과 명령행 바이너리가 함께 들어 있습니다.
 > JVM도 Node.js도 파이썬 런타임도 필요 없고, 인터넷이 끊긴 환경에서 그대로 돕니다.
 
@@ -77,7 +77,7 @@ RULIX는 같은 룰 엔진 위에 데스크톱 앱과 CLI를 얹은 도구입니
 |  | 데스크톱 앱 (`rulix-gui`) | CLI (`rulix`) |
 |---|---|---|
 | 쓰는 자리 | 코드를 훑고 고치고, 적용할 규칙을 정하고, 넘길 보고서를 만들 때 | CI 파이프라인, 정기 점검, 배치 스크립트 |
-| 플랫폼 | Windows x64, macOS (Apple Silicon / Intel) | Windows, macOS, Linux — x64, ARM64, x86 |
+| 플랫폼 | Windows x64, macOS (Apple Silicon / Intel), Linux x64 | Windows, macOS, Linux — x64, ARM64, x86 |
 | 보고서 | Excel, HTML, JSON, AI 감리, DOCX | 콘솔, Excel, HTML, JSON, AI 감리, DOCX |
 | 규칙 조정 | 토글 클릭, 정규식 즉석 테스트, 룰셋 YAML 편집(검증 포함) | YAML 파일, CLI 옵션 |
 
@@ -96,14 +96,14 @@ RULIX는 같은 룰 엔진 위에 데스크톱 앱과 CLI를 얹은 도구입니
 ## 설치
 
 [Releases](https://github.com/mhb8436/rulix-releases/releases)에서 내려받습니다.
-각 묶음은 그 자체로 완결돼 있어 압축만 풀면 바로 실행됩니다.
+각 묶음에 실행 파일과 규칙이 들어 있습니다. GUI의 OS별 필수 구성요소는 아래 안내를 확인하세요.
 
 | 플랫폼 | 파일 | 들어 있는 것 |
 |---|---|---|
 | Windows x64 | `rulix-windows-amd64.zip` | `rulix.exe`, `rulix-gui.exe`, `rulix-report.exe` |
-| macOS Apple Silicon | `rulix-darwin-arm64.tar.gz` | `rulix`, `rulix-gui`, `rulix-report` |
-| macOS Intel | `rulix-darwin-amd64.tar.gz` | `rulix`, `rulix-gui`, `rulix-report` |
-| Linux x64 | `rulix-linux-amd64.tar.gz` | `rulix` |
+| macOS Apple Silicon | `rulix-darwin-arm64.tar.gz` | `RULIX.app`, `rulix`, `rulix-report` |
+| macOS Intel | `rulix-darwin-amd64.tar.gz` | `RULIX.app`, `rulix`, `rulix-report` |
+| Linux x64 | `rulix-linux-amd64.tar.gz` | `rulix-gui`, `rulix`, `rulix-report` |
 | Linux ARM64 | `rulix-linux-arm64.tar.gz` | `rulix` |
 | Windows x86 | `rulix-windows-386.zip` | `rulix.exe` |
 | Linux x86 | `rulix-linux-386.tar.gz` | `rulix` |
@@ -111,8 +111,9 @@ RULIX는 같은 룰 엔진 위에 데스크톱 앱과 CLI를 얹은 도구입니
 데스크톱 앱만 필요하면 단독 파일로도 올라갑니다:
 `rulix-gui-windows-amd64.exe`, `rulix-gui-darwin-arm64`, `rulix-gui-darwin-amd64`.
 
-**Linux용 데스크톱 앱은 없습니다.** Wails가 빌드 시점에 GTK와 WebKit을
-요구하는데 아직 그 빌드를 제공하지 않습니다. Linux에서 RULIX는 CLI입니다.
+macOS 앱 전용 ZIP: `rulix-gui-darwin-arm64.zip`(Apple Silicon),
+`rulix-gui-darwin-amd64.zip`(Intel). `RULIX.app`에 규칙과 DOCX 생성기가 포함됩니다.
+macOS 12 이상이 필요합니다. Linux ARM64·x86 및 Windows x86은 CLI만 제공합니다.
 
 ### Windows
 
@@ -140,9 +141,14 @@ xattr -dr com.apple.quarantine .
 
 ### Linux
 
+x64 GUI는 Ubuntu 22.04에서 빌드·초기 실행을 검사합니다.
+GTK 3과 WebKitGTK 4.1이 설치된 데스크톱 세션이 필요합니다.
+
 ```bash
+sudo apt-get install libgtk-3-0 libwebkit2gtk-4.1-0
 tar xzf rulix-linux-amd64.tar.gz
 cd rulix-linux-amd64
+./rulix-gui
 ./rulix ./src --profile=essential
 ```
 
@@ -157,7 +163,7 @@ cd rulix-linux-amd64
 없습니다"가 뜹니다. 압축을 푼 폴더에서 `xattr -dr com.apple.quarantine .` 를
 한 번 실행하면 됩니다.
 
-**Linux용 데스크톱 앱이 없습니다.** Linux 에서 RULIX 는 CLI 입니다.
+**Linux GUI는 x64만 제공합니다.** Ubuntu 22.04 기준 빌드이며 GTK 3과 WebKitGTK 4.1이 필요합니다.
 
 ## 시작하기
 
@@ -232,11 +238,11 @@ rulix ./src --profile=all --lang=en
 | `spring` | Spring / Boot 개발 표준 | 32 | 28 |
 | `egov` | 전자정부 표준프레임워크 | 33 | 12 |
 | `ddl` | DDL × 쿼리 교차 분석 (`--ddl` 필요) | 17 | 17 |
-| `python-quality` | Python 정확성 — 기본값, 예외, 타입 선언, 파일·태스크 수명, 외부 명령 결과 | 16 | 16 |
+| `python-quality` | Python 정확성 — 기본값, 예외 처리와 기록, 타입 선언, 파일·태스크·비동기 스트림 수명, 외부 명령 결과, LLM 대체 모델 | 19 | 19 |
 | `python-secure` | KISA「Python 시큐어코딩 가이드」 — 삽입 공격, 역직렬화, 암호, 비밀값, CSRF, 요청값 흐름, Django·Jinja 템플릿, 취약한 고정 의존 패키지(`--vuln-db`) | 49 | 49 |
 | `python-performance` | Python 성능 — HTTP 타임아웃, 비동기 함수 안의 동기 호출, N+1 질의, 반복 안 요청, pandas 행 순회 | 16 | 16 |
 | `python-maintainability` | Python 유지보수성 — 인자·분기·중첩, 모듈·클래스 크기, 와일드카드 import | 16 | 12 |
-| | **합계** | **632** | **546** |
+| | **합계** | **635** | **549** |
 
 일부 규칙은 꺼진 채로 배포합니다. 결함이 아니라 팀 취향에 가까운 항목들이고,
 대부분 SQL 포맷과 전자정부 관례입니다. 데스크톱 앱 규칙 탭이나 오버라이드

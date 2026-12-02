@@ -18,7 +18,8 @@ Unzip and you are done. No JVM, no Node.js, no Python.
 | Windows x64 | `rulix-windows-amd64.zip` | `rulix.exe`, `rulix-gui.exe`, `rulix-report.exe` |
 | macOS Apple Silicon | `rulix-darwin-arm64.tar.gz` | `rulix`, `rulix-gui`, `rulix-report` |
 | macOS Intel | `rulix-darwin-amd64.tar.gz` | `rulix`, `rulix-gui`, `rulix-report` |
-| Linux x64 / ARM64 / x86 | `rulix-linux-*.tar.gz` | `rulix` |
+| Linux x64 | `rulix-linux-amd64.tar.gz` | `rulix-gui`, `rulix`, `rulix-report` |
+| Linux ARM64 / x86 | `rulix-linux-*.tar.gz` | `rulix` |
 | Windows x86 | `rulix-windows-386.zip` | `rulix.exe` |
 
 If you only want the desktop app, it is published on its own as
@@ -54,6 +55,9 @@ xattr -dr com.apple.quarantine .
 ```bash
 tar -xzf rulix-linux-amd64.tar.gz
 cd rulix-linux-amd64
+# Ubuntu 22.04 x64 GUI: GTK 3 + WebKitGTK 4.1, desktop session required
+sudo apt-get install libgtk-3-0 libwebkit2gtk-4.1-0
+./rulix-gui
 ./rulix --version
 ```
 
@@ -181,11 +185,11 @@ English by default; Korean is one of the languages you can pick here.
 | `spring` | DI, `@Transactional`, controllers | 32 | 28 |
 | `egov` | eGovernment layering, naming, common components | 33 | 12 |
 | `ddl` | DDL × query cross-analysis (needs `--ddl`) | 17 | 17 |
-| `python-quality` | Python correctness — defaults, exceptions, type contracts, file and task lifetimes, subprocess results | 16 | 16 |
+| `python-quality` | Python correctness — defaults, exceptions and their logging, type contracts, file, task and async stream lifetimes, subprocess results, LLM fallbacks | 19 | 19 |
 | `python-secure` | KISA Python secure coding guide — injection, deserialization, crypto, secrets, CSRF, request-value flows, Django/Jinja templates, vulnerable pinned dependencies (`--vuln-db`) | 49 | 49 |
 | `python-performance` | Python performance — HTTP timeouts, blocking calls in async code, N+1 queries, per-iteration requests, pandas row iteration | 16 | 16 |
 | `python-maintainability` | Python maintainability — parameters, branches, nesting, module and class size, wildcard imports | 16 | 12 |
-| | **Total** | **632** | **546** |
+| | **Total** | **635** | **549** |
 
 Some rules ship switched off. They encode a team preference rather than a
 defect — mostly SQL formatting and eGovernment conventions. Turn them on in the

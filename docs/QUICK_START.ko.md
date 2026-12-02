@@ -17,7 +17,8 @@ RULIX는 같은 룰 엔진 위에 데스크톱 앱과 명령행 도구를 얹은
 | Windows x64 | `rulix-windows-amd64.zip` | `rulix.exe`, `rulix-gui.exe`, `rulix-report.exe` |
 | macOS Apple Silicon | `rulix-darwin-arm64.tar.gz` | `rulix`, `rulix-gui`, `rulix-report` |
 | macOS Intel | `rulix-darwin-amd64.tar.gz` | `rulix`, `rulix-gui`, `rulix-report` |
-| Linux x64 / ARM64 / x86 | `rulix-linux-*.tar.gz` | `rulix` |
+| Linux x64 | `rulix-linux-amd64.tar.gz` | `rulix-gui`, `rulix`, `rulix-report` |
+| Linux ARM64 / x86 | `rulix-linux-*.tar.gz` | `rulix` |
 | Windows x86 | `rulix-windows-386.zip` | `rulix.exe` |
 
 데스크톱 앱만 필요하면 `rulix-gui-windows-amd64.exe`, `rulix-gui-darwin-arm64`,
@@ -51,6 +52,9 @@ xattr -dr com.apple.quarantine .
 ```bash
 tar -xzf rulix-linux-amd64.tar.gz
 cd rulix-linux-amd64
+# Ubuntu 22.04 x64: GTK 3 + WebKitGTK 4.1
+sudo apt-get install libgtk-3-0 libwebkit2gtk-4.1-0
+./rulix-gui
 ./rulix --version
 ```
 
@@ -166,11 +170,11 @@ AI 감리 보고서의 입력으로는 JSON을 씁니다.
 | `spring` | DI, @Transactional, Controller | 32 | 28 |
 | `egov` | 전자정부 계층/명명/공통 컴포넌트 | 33 | 12 |
 | `ddl` | DDL × 쿼리 교차 분석 (`--ddl` 필요) | 17 | 17 |
-| `python-quality` | Python 정확성 — 기본값, 예외, 타입 선언, 파일·태스크 수명, 외부 명령 결과 | 16 | 16 |
+| `python-quality` | Python 정확성 — 기본값, 예외 처리와 기록, 타입 선언, 파일·태스크·비동기 스트림 수명, 외부 명령 결과, LLM 대체 모델 | 19 | 19 |
 | `python-secure` | KISA「Python 시큐어코딩 가이드」 — 삽입 공격, 역직렬화, 암호, 비밀값, CSRF, 요청값 흐름, Django·Jinja 템플릿, 취약한 고정 의존 패키지(`--vuln-db`) | 49 | 49 |
 | `python-performance` | Python 성능 — HTTP 타임아웃, 비동기 함수 안의 동기 호출, N+1 질의, 반복 안 요청, pandas 행 순회 | 16 | 16 |
 | `python-maintainability` | Python 유지보수성 — 인자·분기·중첩, 모듈·클래스 크기, 와일드카드 import | 16 | 12 |
-| | **합계** | **632** | **546** |
+| | **합계** | **635** | **549** |
 
 일부 규칙은 꺼진 채로 배포합니다. 결함이 아니라 팀 취향에 가까운 항목이라
 그렇고, 대부분 SQL 포맷과 전자정부 관례입니다. 규칙 탭이나 오버라이드 파일에서

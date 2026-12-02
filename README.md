@@ -4,7 +4,7 @@
      링크가 docs/ 로 시작하는 것은 배포 repo 루트 기준이기 때문이다. -->
 # RULIX — static analysis that runs where your code cannot leave
 
-> Static analysis for Java, JavaScript, Python, HTML, CSS, SQL and XML. **632 rules**,
+> Static analysis for Java, JavaScript, Python, HTML, CSS, SQL and XML. **635 rules**,
 > a desktop app and a CLI over one engine, an editor built in, and **nothing
 > leaves the machine**. Unzip and run — no JVM, no Node.js, no Python runtime.
 
@@ -105,7 +105,7 @@ cut-down version of the other, and you are not meant to pick one forever.
 |  | Desktop app (`rulix-gui`) | CLI (`rulix`) |
 |---|---|---|
 | Suited to | exploring a codebase, fixing what you find, deciding which rules apply, producing a report to hand over | CI pipelines, scheduled scans, scripted batches |
-| Platforms | Windows x64, macOS (Apple Silicon / Intel) | Windows, macOS, Linux — x64, ARM64, x86 |
+| Platforms | Windows x64, macOS (Apple Silicon / Intel), Linux x64 | Windows, macOS, Linux — x64, ARM64, x86 |
 | Reports | Excel, HTML, JSON, AI audit report, DOCX | Console, Excel, HTML, JSON, AI audit report, DOCX |
 | Rule tuning | click a toggle, test a regex live, edit the ruleset YAML with validation | YAML file, CLI flags |
 
@@ -125,14 +125,14 @@ engine reading the same file.
 ## Install
 
 Download from [Releases](https://github.com/mhb8436/rulix-releases/releases).
-Each bundle is self-contained — unzip and run, nothing to install.
+Each bundle includes the executables and rules. See the OS runtime requirements below.
 
 | Platform | Bundle | Contains |
 |---|---|---|
 | Windows x64 | `rulix-windows-amd64.zip` | `rulix.exe`, `rulix-gui.exe`, `rulix-report.exe` |
-| macOS Apple Silicon | `rulix-darwin-arm64.tar.gz` | `rulix`, `rulix-gui`, `rulix-report` |
-| macOS Intel | `rulix-darwin-amd64.tar.gz` | `rulix`, `rulix-gui`, `rulix-report` |
-| Linux x64 | `rulix-linux-amd64.tar.gz` | `rulix` |
+| macOS Apple Silicon | `rulix-darwin-arm64.tar.gz` | `RULIX.app`, `rulix`, `rulix-report` |
+| macOS Intel | `rulix-darwin-amd64.tar.gz` | `RULIX.app`, `rulix`, `rulix-report` |
+| Linux x64 | `rulix-linux-amd64.tar.gz` | `rulix-gui`, `rulix`, `rulix-report` |
 | Linux ARM64 | `rulix-linux-arm64.tar.gz` | `rulix` |
 | Windows x86 | `rulix-windows-386.zip` | `rulix.exe` |
 | Linux x86 | `rulix-linux-386.tar.gz` | `rulix` |
@@ -140,8 +140,9 @@ Each bundle is self-contained — unzip and run, nothing to install.
 The desktop app is also published on its own, if you only want that binary:
 `rulix-gui-windows-amd64.exe`, `rulix-gui-darwin-arm64`, `rulix-gui-darwin-amd64`.
 
-**There is no desktop build for Linux.** Wails needs GTK and WebKit at build
-time and we do not ship that yet — on Linux, RULIX is the CLI.
+macOS app ZIPs: `rulix-gui-darwin-arm64.zip` (Apple Silicon) and
+`rulix-gui-darwin-amd64.zip` (Intel). `RULIX.app` includes rules and the DOCX generator.
+Requires macOS 12 or later. Linux ARM64/x86 and Windows x86 bundles remain CLI-only.
 
 ### Windows
 
@@ -169,9 +170,14 @@ notarization are not in place yet.
 
 ### Linux
 
+The x64 GUI is built and startup-tested on Ubuntu 22.04. A desktop session,
+GTK 3 and WebKitGTK 4.1 are required.
+
 ```bash
+sudo apt-get install libgtk-3-0 libwebkit2gtk-4.1-0
 tar xzf rulix-linux-amd64.tar.gz
 cd rulix-linux-amd64
+./rulix-gui
 ./rulix ./src --profile=essential
 ```
 
@@ -186,7 +192,7 @@ mode and then go fullscreen** — or paste the path into the field directly.
 damaged. Run `xattr -dr com.apple.quarantine .` once in the folder you
 extracted.
 
-**There is no desktop build for Linux.** On Linux, RULIX is the CLI.
+**Linux GUI is x64 only.** Built on Ubuntu 22.04; requires GTK 3 and WebKitGTK 4.1.
 
 ## Get started
 
@@ -264,11 +270,11 @@ Profiles group rules by purpose. Combine them with commas.
 | `spring` | Spring / Boot conventions | 32 | 28 |
 | `egov` | eGovernment Framework standards | 33 | 12 |
 | `ddl` | DDL × query cross-analysis (needs `--ddl`) | 17 | 17 |
-| `python-quality` | Python correctness — defaults, exceptions, type contracts, file and task lifetimes, subprocess results | 16 | 16 |
+| `python-quality` | Python correctness — defaults, exceptions and their logging, type contracts, file, task and async stream lifetimes, subprocess results, LLM fallbacks | 19 | 19 |
 | `python-secure` | KISA Python secure coding guide — injection, deserialization, crypto, secrets, CSRF, request-value flows, Django/Jinja templates, vulnerable pinned dependencies (`--vuln-db`) | 49 | 49 |
 | `python-performance` | Python performance — HTTP timeouts, blocking calls in async code, N+1 queries, per-iteration requests, pandas row iteration | 16 | 16 |
 | `python-maintainability` | Python maintainability — parameters, branches, nesting, module and class size, wildcard imports | 16 | 12 |
-| | **Total** | **632** | **546** |
+| | **Total** | **635** | **549** |
 
 Some rules ship switched off because they encode a team preference rather than
 a defect — SQL formatting and several eGovFrame conventions, mostly. Turn them
